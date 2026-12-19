@@ -7,6 +7,7 @@ Automatically drinks your **life** and **mana** flasks in Path of Exile 2 when t
 - a small in-game **AutoFlask** window to turn it on/off and set the thresholds, keys and how often the same flask may be pressed again (default every 0.1 s).
 
 The flask is pressed as soon as your life or mana drops below the threshold.
+Tick **always** next to a flask to press it all the time instead (every `every` seconds), whatever your life / mana is.
 
 It does nothing in towns and hideouts, while chat is open, when your character is dead or when the game is not the active window.
 
@@ -45,6 +46,7 @@ Everything it needs is inside the file: there is nothing else to install.
 | `press 1` | the key to press: click it to choose another one (1–5, Q, W, E, R, T or numpad keys) |
 | `every 0.1 s` | the shortest time before the same flask is pressed again while it stays below the threshold (0.1–10 s, default 0.1 s). Drag it, or Ctrl+click to type a value |
 | `Last: 2 (mana 20%), 0.5 s ago` | the last key pressed and how long ago |
+| `always` | presses this flask all the time, every `every` seconds, without looking at your life / mana (the `below` slider is greyed out) |
 | `Help` | a short reminder of how it works |
 
 You can drag the window anywhere and collapse it with the small arrow in its title bar.
