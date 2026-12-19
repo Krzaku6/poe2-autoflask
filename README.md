@@ -4,7 +4,9 @@ Automatically drinks your **life** and **mana** flasks in Path of Exile 2 when t
 
 - life below the threshold → presses your life flask key (default `1`),
 - mana below the threshold → presses your mana flask key (default `2`),
-- a small in-game **AutoFlask** window to turn it on/off and set the thresholds, keys and the delay between presses (default 2 s).
+- a small in-game **AutoFlask** window to turn it on/off and set the thresholds, keys and how often the same flask may be pressed again (default every 0.1 s).
+
+The flask is pressed as soon as your life or mana drops below the threshold.
 
 It does nothing in towns and hideouts, while chat is open, when your character is dead or when the game is not the active window.
 
@@ -41,8 +43,9 @@ Everything it needs is inside the file: there is nothing else to install.
 | `Life 78%` / `Mana 20%` | your current life / mana |
 | `below 50%` | the threshold: drag the slider (5–95%) |
 | `press 1` | the key to press: click it to choose another one (1–5, Q, W, E, R, T or numpad keys) |
+| `every 0.1 s` | the shortest time before the same flask is pressed again while it stays below the threshold (0.1–10 s, default 0.1 s). Drag it, or Ctrl+click to type a value |
 | `Last: 2 (mana 20%), 0.5 s ago` | the last key pressed and how long ago |
-| `More` | the delay between presses for each flask (`Life flask delay`, `Mana flask delay`, in ms) |
+| `Help` | a short reminder of how it works |
 
 You can drag the window anywhere and collapse it with the small arrow in its title bar.
 To hide it completely, press **F12**, find **AutoFlask** in the plugin list and untick **Show the AutoFlask window in game**.
@@ -60,7 +63,7 @@ to “Do you want to quit the GameHelper overlay?”.
 | Still nothing | If the game runs as administrator, close the program (see above), then right-click `AutoFlask.exe` → **Run as administrator**. |
 | Message “AutoFlask is already running” | It is already on: press **F12** to see the menu. |
 | Flasks are not drunk | Look at the `(paused: …)` text in the window. Check that the switch says `ON`, the key in the window matches your flask key in the game and the flask has charges. |
-| It drinks too often / too rarely | Change the threshold (`below`) or the delay under `More`. |
+| It drinks too often / too rarely | Change the threshold (`below`) or the time between presses (`every`). If it uses up your flask charges too fast, set `every` higher, e.g. 1–2 s. |
 | Message that a new version needs a new AutoFlask.exe | Download the new `AutoFlask.exe` (link above) and run it. Until then the current version keeps working. |
 | It stopped working after a PoE2 patch | The program has to be updated for the new game version. Wait for a new `AutoFlask.exe` in the releases. |
 | Antivirus deleted the file | Restore it from quarantine and add an exception, or download it again. |
