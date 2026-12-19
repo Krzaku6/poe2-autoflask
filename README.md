@@ -8,16 +8,20 @@ Automatically drinks your **life** and **mana** flasks in Path of Exile 2 when t
 
 It does nothing in towns and hideouts, while chat is open, when your character is dead or when the game is not the active window.
 
-AutoFlask is a plugin for the [GameHelper2](https://github.com/Gordin/GameHelper2) overlay.
-This repository only holds **releases** of the plugin: the `AutoFlask.exe` launcher downloads updates from here by itself.
+AutoFlask is a plugin for the [GameHelper2](https://github.com/Gordin/GameHelper2) overlay, packed together with it into one file.
+
+## Easiest: ready-made .exe (nothing to install)
+
+**[⬇ Download AutoFlask.exe](https://github.com/Krzaku6/poe2-autoflask/releases/latest/download/AutoFlask.exe)** (about 45 MB, from the [latest release](https://github.com/Krzaku6/poe2-autoflask/releases/latest)), double-click it and follow the steps below.
+.NET and GameHelper2 are included, there is nothing else to install.
 
 ## Setup, step by step (first time)
 
-1. **Get `AutoFlask.exe`** from the person who shared it with you and save it anywhere, e.g. on your Desktop.
-   .NET is included, there is nothing else to install.
+1. **Download `AutoFlask.exe`** (link above) and save it anywhere, e.g. on your Desktop.
+   If your browser warns that the file “is not commonly downloaded”, choose **Keep**.
 2. **Double-click `AutoFlask.exe`.**
    - If Windows shows “Windows protected your PC”, click **More info → Run anyway** (the program has no paid code-signing certificate).
-   - If your antivirus blocks or deletes it, allow it (only if you trust the person who sent it).
+   - If your antivirus blocks or deletes it, restore it and add an exception.
 3. **A window with short instructions appears** (only on the first run). Read it and click **OK**.
    The program unpacks itself into `%LOCALAPPDATA%\AutoFlaskPoE2` (a few seconds the first time).
 4. **Start Path of Exile 2** if it is not running yet. The order does not matter: the overlay finds the game within a few seconds.
@@ -69,9 +73,9 @@ to “Do you want to quit the GameHelper overlay?”.
 | Message “AutoFlask is already running” | It is already on: press **F12** to see the menu. |
 | Flasks are not drunk | Look at the `czeka:` text in the window. Check that the key in the window matches your flask key in the game, the flask has charges and the switch says `WLACZONE`. |
 | It drinks too often / too rarely | Change the threshold (`ponizej`) or the delay under `Wiecej`. |
-| Message that a new version needs a new AutoFlask.exe | Ask the person who shared it with you for the new file. Until then the current version keeps working. |
-| It stopped working after a PoE2 patch | GameHelper has to be updated for the new game version. Wait for a new `AutoFlask.exe`. |
-| Antivirus deleted the file | Restore it from quarantine and add an exception, or ask for the file again. |
+| Message that a new version needs a new AutoFlask.exe | Download the new `AutoFlask.exe` (link above) and run it. Until then the current version keeps working. |
+| It stopped working after a PoE2 patch | GameHelper has to be updated for the new game version. Wait for a new `AutoFlask.exe` in the releases. |
+| Antivirus deleted the file | Restore it from quarantine and add an exception, or download it again. |
 
 ## Uninstalling
 
@@ -81,19 +85,24 @@ Close the program (see above), delete `AutoFlask.exe` and the folder `%LOCALAPPD
 ## Updates
 
 Every time `AutoFlask.exe` starts, it checks the latest release here. If there is a newer plugin, it downloads `AutoFlask.dll`,
-verifies its SHA-256 checksum and replaces the old one. Your settings (thresholds, keys) are kept.
+verifies its SHA-256 checksum and replaces the old one (no need to download a new `AutoFlask.exe` for that). Your settings (thresholds, keys) are kept.
 Without internet it simply starts with the version it already has. Each check is logged in `%LOCALAPPDATA%\AutoFlaskPoE2\update.log`.
 
-A release built for a newer GameHelper is never installed into an older one: the launcher keeps the current version and asks you to get a new `AutoFlask.exe`.
+A release built for a newer GameHelper is never installed into an older one: the launcher keeps the current version and asks you to download a new `AutoFlask.exe`.
 
 | Release file | Meaning |
 |---|---|
-| `AutoFlask.dll` | the plugin |
+| `AutoFlask.exe` | the program: download and run this one |
+| `AutoFlask.dll` | the plugin (downloaded by the program for updates) |
 | `autoflask.txt` | internal version, SHA-256 checksum and the GameHelper build the plugin was compiled for |
 
-You never need to download these files yourself.
+You never need to download `AutoFlask.dll` or `autoflask.txt` yourself.
 
 ## Risk
 
 AutoFlask reads the game's memory and sends key presses to the game. This is against GGG's Terms of Use and can get your account **banned**.
 Use it at your own risk, preferably not on your main account.
+
+## Credits
+
+`AutoFlask.exe` includes [GameHelper2](https://github.com/Gordin/GameHelper2) by Gordin and contributors, the overlay that reads the game and draws the window.
